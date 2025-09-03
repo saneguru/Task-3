@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Styling & JavaScript Project</title>
+  <style>
+    /* General Styles */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      background: linear-gradient(to right, #74ebd5, #acb6e5);
+      color: #333;
+    }
+
+    header {
+      background: #34495e;
+      color: #fff;
+      padding: 20px;
+    }
+
+    section {
+      margin: 30px auto;
+      max-width: 800px;
+      padding: 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      color: #2c3e50;
+    }
+
+    /* Carousel */
+    .carousel {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+
+    .carousel img {
+      width: 100%;
+      display: none;
+    }
+
+    .carousel img.active {
+      display: block;
+      animation: fade 1s;
+    }
+
+    @keyframes fade {
+      from {opacity: 0.4;}
+      to {opacity: 1;}
+    }
+
+    /* Quiz */
+    .quiz {
+      text-align: left;
+    }
+    .quiz button {
+      margin-top: 10px;
+      padding: 8px 16px;
+      background: #27ae60;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .quiz button:hover {
+      background: #2ecc71;
+    }
+
+    /* API Data */
+    #jokeBtn {
+      background: #e67e22;
+      border: none;
+      padding: 10px 20px;
+      color: white;
+      cursor: pointer;
+      border-radius: 6px;
+      margin-top: 10px;
+    }
+
+    #jokeBtn:hover {
+      background: #d35400;
+    }
+
+    /* Responsive Design */
+    @media screen and (max-width: 768px) {
+      body {
+        background: linear-gradient(to bottom, #74ebd5, #acb6e5);
+      }
+      section {
+        margin: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Advanced Styling & JavaScript Project</h1>
+    <p>Responsive Design | Interactive Quiz | API Data | Carousel</p>
+  </header>
+
+  <!-- Carousel -->
+  <section>
+    <h2>🌄 Image Carousel</h2>
+    <div class="carousel">
+      <img src="https://picsum.photos/id/1015/600/300" class="active" alt="Nature 1">
+      <img src="https://picsum.photos/id/1025/600/300" alt="Nature 2">
+      <img src="https://picsum.photos/id/1035/600/300" alt="Nature 3">
+    </div>
+  </section>
+
+  <!-- Quiz -->
+  <section>
+    <h2>📝 Interactive Quiz</h2>
+    <div class="quiz">
+      <p><strong>Q1:</strong> Which language is used for styling web pages?</p>
+      <input type="radio" name="q1" value="HTML"> HTML <br>
+      <input type="radio" name="q1" value="CSS"> CSS <br>
+      <input type="radio" name="q1" value="JS"> JavaScript <br>
+
+      <p><strong>Q2:</strong> Which tag is used to include JavaScript?</p>
+      <input type="radio" name="q2" value="style"> &lt;style&gt; <br>
+      <input type="radio" name="q2" value="script"> &lt;script&gt; <br>
+      <input type="radio" name="q2" value="link"> &lt;link&gt; <br>
+
+      <button onclick="checkQuiz()">Submit Quiz</button>
+      <p id="quizResult"></p>
+    </div>
+  </section>
+
+  <!-- API Fetch -->
+  <section>
+    <h2>🌐 Fetch Joke from API</h2>
+    <button id="jokeBtn">Get a Random Joke 😂</button>
+    <p id="joke"></p>
+  </section>
+
+  <script>
+    /* Carousel Script */
+    let index = 0;
+    const images = document.querySelectorAll('.carousel img');
+    setInterval(() => {
+      images[index].classList.remove('active');
+      index = (index + 1) % images.length;
+      images[index].classList.add('active');
+    }, 2500);
+
+    /* Quiz Script */
+    function checkQuiz() {
+      let score = 0;
+      if (document.querySelector('input[name="q1"]:checked')?.value === "CSS") score++;
+      if (document.querySelector('input[name="q2"]:checked')?.value === "script") score++;
+      document.getElementById('quizResult').innerText = You scored ${score}/2 🎉;
+    }
+
+    /* API Fetch Script */
+    document.getElementById("jokeBtn").addEventListener("click", async () => {
+      const res = await fetch("https://v2.jokeapi.dev/joke/Any?type=single");
+      const data = await res.json();
+      document.getElementById("joke").innerText = data.joke;
+    });
+  </script>
+</body>
+</html>
